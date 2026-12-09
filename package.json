@@ -1,0 +1,28 @@
+{
+  "name": "xls2api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@upstash/redis": "^1.41.1",
+    "@vercel/blob": "^2.9.0",
+    "cloudinary": "^2.12.0",
+    "lucide-react": "^1.93.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.3"
+  }
+}

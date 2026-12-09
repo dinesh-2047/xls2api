@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Default Theme: Crisp Light */
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-code: #111318;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --surface-tint: rgba(15, 23, 42, 0.055);
+  --surface-hover: rgba(15, 23, 42, 0.04);
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.1);
+  --grid-line: rgba(15, 23, 42, 0.04);
+}
+
+/* Optional Dark Theme: Refined Neutral Carbon */
+[data-theme="dark"] {
+  --bg-canvas: #09090b;
+  --bg-panel: #121215;
+  --bg-elevated: #1a1a1f;
+  --bg-code: #0d0d10;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --surface-tint: rgba(255, 255, 255, 0.07);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.04);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.sheet-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.panel-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.elevated-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.tint-chip {
+  background-color: var(--surface-tint);
+}
+
+.hover-surface:hover {
+  background-color: var(--surface-hover);
+}
+
+.code-surface {
+  background-color: var(--bg-code);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Ensure crisp high-contrast accent text on light surfaces outside dark code blocks */
+:root:not([data-theme="dark"]) :not(.code-surface) > .text-emerald-400,
+:root:not([data-theme="dark"]) .text-emerald-400:not(.code-surface):not(.code-surface *) {
+  color: #059669;
+}
+
+:root:not([data-theme="dark"]) .text-emerald-300:not(.code-surface):not(.code-surface *) {
+  color: #047857;
+}
+
+:root:not([data-theme="dark"]) .text-amber-400:not(.code-surface):not(.code-surface *) {
+  color: #d97706;
+}
+
+:root:not([data-theme="dark"]) .text-amber-300:not(.code-surface):not(.code-surface *) {
+  color: #b45309;
+}
+
+:root:not([data-theme="dark"]) .text-rose-400:not(.code-surface):not(.code-surface *) {
+  color: #e11d48;
+}
+
+:root:not([data-theme="dark"]) .text-sky-400:not(.code-surface):not(.code-surface *) {
+  color: #0284c7;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
